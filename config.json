@@ -1,0 +1,48 @@
+{
+  "app": {
+    "name": "GMaps Intelligence Assistant",
+    "version": "1.0.0",
+    "description": "AI-powered location intelligence using free APIs"
+  },
+  "apis": {
+    "groq": {
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "model": "llama-3.1-8b-instant",
+      "freeLimit": {
+        "requestsPerDay": 14400,
+        "requestsPerMinute": 30
+      },
+      "signupUrl": "https://console.groq.com/keys"
+    },
+    "nominatim": {
+      "baseUrl": "https://nominatim.openstreetmap.org",
+      "rateLimit": "1 request per second",
+      "documentation": "https://nominatim.org/release-docs/develop/api/Search/"
+    },
+    "openStreetMap": {
+      "tileUrl": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+      "attribution": "© OpenStreetMap contributors",
+      "documentation": "https://wiki.openstreetmap.org/wiki/Tile_servers"
+    }
+  },
+  "features": {
+    "aiAssistant": true,
+    "locationSearch": true,
+    "interactiveMap": true,
+    "geolocation": true,
+    "multipleMarkers": true,
+    "responsiveDesign": true
+  },
+  "settings": {
+    "defaultLocation": {
+      "lat": 20.5937,
+      "lon": 78.9629,
+      "name": "India"
+    },
+    "mapDefaults": {
+      "zoom": 5,
+      "maxZoom": 19,
+      "searchLimit": 5
+    }
+  }
+}

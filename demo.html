@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GMaps Intelligence Assistant - Demo</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        .demo-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+        h1 { text-align: center; margin-bottom: 30px; }
+        .launch-btn {
+            display: block;
+            width: 200px;
+            margin: 30px auto;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .launch-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        .feature { margin: 15px 0; padding: 10px 0; }
+        .sample-queries {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        .sample-queries ul { padding-left: 20px; }
+        .sample-queries li { margin: 10px 0; }
+        .setup-steps {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        .setup-steps ol { padding-left: 20px; }
+        .setup-steps li { margin: 10px 0; }
+        .api-link {
+            color: #4facfe;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .api-link:hover { text-decoration: underline; }
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .tech-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .tech-item h4 { margin: 0 0 10px 0; color: #4facfe; }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <h1>🌍 GMaps Intelligence Assistant</h1>
+        <p style="text-align: center; font-size: 1.2em; margin-bottom: 30px;">
+            Your <strong>location-aware</strong> AI assistant using <strong>100% free APIs</strong>
+            <br>
+            <em style="color: #4facfe;">Works best with your current location! 🎯</em>
+        </p>
+
+        <a href="index.html" class="launch-btn">🚀 Launch App</a>
+
+        <div class="setup-steps">
+            <h3>⚡ Quick Setup (2 minutes)</h3>
+            <ol>
+                <li>Click the "Launch App" button above</li>
+                <li>Get your free Groq API key: <a href="https://console.groq.com/keys" target="_blank" class="api-link">console.groq.com/keys</a></li>
+                <li>Enter the API key when prompted</li>
+                <li>Start asking location questions!</li>
+            </ol>
+        </div>
+
+        <div class="sample-queries">
+            <h3>💡 Try These Location-Based Queries</h3>
+            <ul>
+                <li><strong>"Find restaurants near me"</strong> - Discovers food options around you</li>
+                <li><strong>"Where's the nearest ATM?"</strong> - Locates closest banking services</li>
+                <li><strong>"Show coffee shops nearby"</strong> - Finds cafes in your area</li>
+                <li><strong>"Find pharmacies around here"</strong> - Locates medical stores</li>
+                <li><strong>"Show me parks in this area"</strong> - Discovers green spaces</li>
+                <li><strong>"What hospitals are close by?"</strong> - Finds medical facilities</li>
+            </ul>
+        </div>
+
+        <h3>✨ Features</h3>
+        <div class="feature">🗺️ <strong>Interactive Maps</strong> - Free OpenStreetMap with Leaflet</div>
+        <div class="feature">🤖 <strong>AI Assistant</strong> - Powered by free Groq API (Llama 3.1)</div>
+        <div class="feature">📍 <strong>Location Search</strong> - Free geocoding with Nominatim</div>
+        <div class="feature">💬 <strong>Natural Language</strong> - Chat with your maps like a local expert</div>
+        <div class="feature">📱 <strong>Responsive Design</strong> - Works perfectly on mobile and desktop</div>
+        <div class="feature">🎯 <strong>Smart Markers</strong> - Visual location markers with detailed popups</div>
+
+        <h3>🛠️ Technology Stack</h3>
+        <div class="tech-stack">
+            <div class="tech-item">
+                <h4>🤖 Groq API</h4>
+                <p>Free LLM inference<br>14,400 requests/day</p>
+            </div>
+            <div class="tech-item">
+                <h4>🗺️ OpenStreetMap</h4>
+                <p>Free mapping data<br>No limits</p>
+            </div>
+            <div class="tech-item">
+                <h4>📍 Nominatim</h4>
+                <p>Free geocoding<br>Global coverage</p>
+            </div>
+            <div class="tech-item">
+                <h4>🌐 Leaflet</h4>
+                <p>Interactive maps<br>Open source</p>
+            </div>
+        </div>
+
+        <div class="setup-steps">
+            <h3>🎯 What Makes This Special?</h3>
+            <ul>
+                <li><strong>100% Free</strong> - No subscriptions, no hidden costs</li>
+                <li><strong>No Backend</strong> - Pure frontend, works anywhere</li>
+                <li><strong>No Installation</strong> - Just open in browser</li>
+                <li><strong>Privacy First</strong> - Your data stays with you</li>
+                <li><strong>Open Source</strong> - Fully transparent code</li>
+                <li><strong>AI-Powered</strong> - Smart, contextual responses</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; opacity: 0.9;">
+            <p>Built with ❤️ using only free and open-source technologies</p>
+            <p><em>No vendor lock-in, no subscriptions, no limits!</em></p>
+        </div>
+    </div>
+
+    <script>
+        // Add some interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate feature items on scroll
+            const features = document.querySelectorAll('.feature');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+                    }
+                });
+            });
+
+            features.forEach(feature => observer.observe(feature));
+
+            // Add CSS for animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeInUp {
+                    from {
+                        opacity: 0;
+                        transform: translateY(20px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+                .feature {
+                    opacity: 0;
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>

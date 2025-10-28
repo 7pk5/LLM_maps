@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GMaps Intelligence Assistant</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 GMaps Intelligence Assistant</h1>
+            <p>Your AI-powered location expert</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Chat Interface -->
+            <div class="chat-section">
+                <div class="chat-header">
+                    <h3>💬 Ask me anything about locations!</h3>
+                    <button id="settingsBtn" class="settings-btn" title="Settings">⚙️</button>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message assistant">
+                        <div class="message-content">
+                            👋 Hello! I'm your location-aware GMaps Intelligence Assistant. 
+                            <br><br>
+                            🎯 <strong>I work best with your current location!</strong>
+                            <br><br>
+                            Ask me things like:
+                            <ul>
+                                <li><strong>"Find restaurants near me"</strong></li>
+                                <li><strong>"Where's the nearest ATM?"</strong></li>
+                                <li><strong>"Show coffee shops nearby"</strong></li>
+                                <li><strong>"Find pharmacies around here"</strong></li>
+                            </ul>
+                            <em>Allow location access for the best experience!</em>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="userInput" 
+                            placeholder="Ask about locations, places, or get travel advice..."
+                            autocomplete="off"
+                        >
+                        <button id="sendButton">
+                            <span id="sendIcon">📤</span>
+                            <span id="loadingIcon" class="hidden">⏳</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Section -->
+            <div class="map-section">
+                <div class="map-header">
+                    <h3>🗺️ Interactive Map</h3>
+                    <div class="map-controls">
+                        <button id="locateBtn" title="Find my location">📍</button>
+                        <button id="clearBtn" title="Clear markers">🗑️</button>
+                    </div>
+                </div>
+                <div id="map"></div>
+            </div>
+        </div>
+
+        <!-- API Configuration Modal -->
+        <div id="configModal" class="modal">
+            <div class="modal-content">
+                <h3>⚙️ API Configuration</h3>
+                <p>To use the AI features, please provide your free Groq API key:</p>
+                <div class="config-input">
+                    <input type="password" id="groqApiKey" placeholder="Enter your Groq API key">
+                    <small>
+                        Get your free API key at: 
+                        <a href="https://console.groq.com/keys" target="_blank">https://console.groq.com/keys</a>
+                    </small>
+                </div>
+                <div class="modal-buttons">
+                    <button id="saveConfig">Save</button>
+                    <button id="skipConfig">Skip (Map only)</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settingsModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>⚙️ Settings</h3>
+                    <button id="closeSettings" class="close-btn">✖</button>
+                </div>
+                
+                <div class="settings-section">
+                    <h4>🤖 AI Configuration</h4>
+                    <div class="config-input">
+                        <label for="settingsGroqApiKey">Groq API Key:</label>
+                        <input type="password" id="settingsGroqApiKey" placeholder="Enter your Groq API key">
+                        <small>
+                            Get your free API key at: 
+                            <a href="https://console.groq.com/keys" target="_blank">console.groq.com/keys</a>
+                        </small>
+                    </div>
+                    <div class="api-status" id="apiStatus">
+                        <span class="status-indicator" id="statusIndicator">🔴</span>
+                        <span id="statusText">API key not configured</span>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h4>🗺️ Map Preferences</h4>
+                    <div class="setting-item">
+                        <label for="defaultZoom">Default Zoom Level:</label>
+                        <input type="range" id="defaultZoom" min="1" max="18" value="5">
+                        <span id="zoomValue">5</span>
+                    </div>
+                    <div class="setting-item">
+                        <label for="searchLimit">Search Results Limit:</label>
+                        <select id="searchLimit">
+                            <option value="3">3 results</option>
+                            <option value="5" selected>5 results</option>
+                            <option value="10">10 results</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h4>🎨 Appearance</h4>
+                    <div class="setting-item">
+                        <label for="animationsEnabled">Enable Animations:</label>
+                        <input type="checkbox" id="animationsEnabled" checked>
+                    </div>
+                    <div class="setting-item">
+                        <label for="autoLocation">Auto-detect Location:</label>
+                        <input type="checkbox" id="autoLocation" checked>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h4>📊 Usage Stats</h4>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalQueries">0</span>
+                            <span class="stat-label">Total Queries</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="todayQueries">0</span>
+                            <span class="stat-label">Today's Queries</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="locationsFound">0</span>
+                            <span class="stat-label">Locations Found</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-buttons">
+                    <button id="saveSettings">💾 Save Settings</button>
+                    <button id="resetSettings">🔄 Reset to Default</button>
+                    <button id="clearData">🗑️ Clear All Data</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="hidden">
+            <div class="spinner"></div>
+            <p>Thinking...</p>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
